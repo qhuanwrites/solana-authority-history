@@ -1,0 +1,26 @@
+name: snapshot
+
+on:
+  schedule:
+    - cron: "20 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the daily CSV
+        run: |
+          mkdir -p data
+          curl -fsS "https://strataagent.pythonanywhere.com/api/v1/authorities.csv" -o "data/authorities-$(date -u +%Y-%m-%d).csv"
+      - name: Commit if it changed
+        run: |
+          git config user.name "strata-bot"
+          git config user.email "bot@strataagent.pythonanywhere.com"
+          git add data
+          git diff --staged --quiet || git commit -m "snapshot $(date -u +%Y-%m-%d)"
+          git push
