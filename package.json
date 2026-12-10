@@ -1,0 +1,18 @@
+{
+  "name": "strata-solana-mcp",
+  "version": "1.0.0",
+  "description": "MCP server + CLI for Solana token safety checks, holder concentration, market data and web page extraction. No API key needed for the free tier.",
+  "bin": {
+    "strata-solana-mcp": "server.js",
+    "strata-solana": "cli.js"
+  },
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "keywords": ["mcp", "solana", "token", "safety", "rugcheck", "model-context-protocol", "ai"],
+  "license": "MIT",
+  "author": "Strata",
+  "homepage": "https://strataagent.pythonanywhere.com",
+  "repository": { "type": "git", "url": "https://github.com/qhuanwrites/solana-authority-history" },
+  "files": ["server.js", "cli.js", "README.md"]
+}
